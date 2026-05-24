@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRbot — Login</title>
+    <link rel="stylesheet" href="/static/tailwind.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: #06090f;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -250px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 700px;
+            background: radial-gradient(ellipse, rgba(14, 165, 233, 0.13) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -300px;
+            right: -150px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(99, 102, 241, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Logo */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(99, 102, 241, 0.18));
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.1);
+        }
+
+        .logo-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #f1f5f9;
+            margin: 0 0 0.4rem;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-title span {
+            color: #38bdf8;
+        }
+
+        .logo-sub {
+            font-size: 0.875rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(255, 255, 255, 0.026);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            padding: 2.25rem;
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 1px 0 rgba(255, 255, 255, 0.06) inset;
+        }
+
+        /* Section header inside card */
+        .card-section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 999px;
+            padding: 0.3rem 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Fields */
+        .field {
+            margin-bottom: 1.125rem;
+        }
+
+        .field-last {
+            margin-bottom: 1.75rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 0.5rem;
+        }
+
+        .field input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 11px;
+            padding: 0.78rem 1rem;
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: inherit;
+        }
+
+        .field input::placeholder {
+            color: #2d3f57;
+        }
+
+        .field input:focus {
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.09);
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            border: none;
+            background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+            border-radius: 11px;
+            padding: 0.85rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: 0.01em;
+            transition: opacity 0.15s, box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 4px 18px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn:hover {
+            opacity: 0.88;
+            box-shadow: 0 4px 24px rgba(14, 165, 233, 0.45);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Error */
+        .error-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.625rem;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            border-radius: 11px;
+            padding: 0.75rem 1rem;
+            font-size: 0.8rem;
+            color: #fca5a5;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.72rem;
+            color: #1e293b;
+        }
+
+        /* OTP UI */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .btn-ghost {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 11px;
+            padding: 0.68rem 1rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #475569;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 0.75rem;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #64748b;
+        }
+
+        .otp-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            background: rgba(34, 197, 94, 0.07);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            border-radius: 11px;
+            padding: 0.75rem 1rem;
+            font-size: 0.78rem;
+            color: #86efac;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .otp-info svg {
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .resend-row {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.77rem;
+            color: #334155;
+        }
+
+        .resend-row a {
+            color: #38bdf8;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .resend-row a:hover {
+            text-decoration: underline;
+        }
+
+        #inp-otp {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 0.4em;
+            padding-top: 0.9rem;
+            padding-bottom: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="2" width="8" height="8" rx="1.5" fill="#38bdf8" />
+                    <rect x="3.5" y="3.5" width="5" height="5" rx="0.5" fill="#06090f" />
+                    <rect x="5.5" y="5.5" width="1" height="1" fill="#38bdf8" />
+                    <rect x="14" y="2" width="8" height="8" rx="1.5" fill="#38bdf8" />
+                    <rect x="15.5" y="3.5" width="5" height="5" rx="0.5" fill="#06090f" />
+                    <rect x="17.5" y="5.5" width="1" height="1" fill="#38bdf8" />
+                    <rect x="2" y="14" width="8" height="8" rx="1.5" fill="#38bdf8" />
+                    <rect x="3.5" y="15.5" width="5" height="5" rx="0.5" fill="#06090f" />
+                    <rect x="5.5" y="17.5" width="1" height="1" fill="#38bdf8" />
+                    <rect x="14" y="14" width="2.5" height="2.5" fill="#38bdf8" opacity="0.75" />
+                    <rect x="17.5" y="14" width="2.5" height="2.5" fill="#38bdf8" opacity="0.5" />
+                    <rect x="14" y="17.5" width="2.5" height="2.5" fill="#38bdf8" opacity="0.5" />
+                    <rect x="19.5" y="17.5" width="2.5" height="2.5" fill="#38bdf8" opacity="0.75" />
+                    <rect x="17.5" y="19.5" width="2.5" height="2.5" fill="#38bdf8" opacity="0.5" />
+                    <rect x="21.5" y="14" width="2.5" height="2.5" fill="#38bdf8" opacity="0.3" />
+                    <rect x="21.5" y="19.5" width="2.5" height="2.5" fill="#38bdf8" opacity="0.3" />
+                </svg>
+            </div>
+            <h1 class="logo-title">QRbot <span>Scanner</span></h1>
+            <p class="logo-sub">
+                <span class="__HIDE_SETUP__">Setup awal — buat company pertama</span>
+                <span class="__HIDE_LOGIN__">Masuk ke dashboard company kamu</span>
+            </p>
+        </div>
+
+        <div class="card">
+            __ERROR__
+
+            <!-- Setup form (first run) -->
+            <form class="__HIDE_SETUP__" method="POST" action="/setup">
+                <div class="card-section-badge">
+                    <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 10.5h-1.5v-5h1.5v5zm0-6.5h-1.5V3.5h1.5V5z" />
+                    </svg>
+                    First Setup
+                </div>
+                <div class="field">
+                    <label>Nama Company</label>
+                    <input type="text" name="name" placeholder="PT Contoh Jaya" required>
+                </div>
+                <div class="field">
+                    <label>Email Login</label>
+                    <input type="email" name="email" required placeholder="admin@perusahaan.com">
+                </div>
+                <div class="field field-last">
+                    <label>No. WhatsApp untuk OTP</label>
+                    <input type="text" name="phone" required placeholder="6281234567890">
+                </div>
+                <button class="btn" type="submit">Buat Company Pertama</button>
+                <a href="/login" class="btn-ghost"
+                    style="display:flex;align-items:center;justify-content:center;text-decoration:none;">
+                    ← Kembali ke Login
+                </a>
+            </form>
+
+            <!-- Login section (2-step OTP) -->
+            <div class="__HIDE_LOGIN__">
+                <div id="login-error" class="error-box" style="display:none"></div>
+
+                <!-- Step 1: email -->
+                <div id="step-email">
+                    <form onsubmit="requestOtp(event)">
+                        <div class="field field-last">
+                            <label>Email Perusahaan</label>
+                            <input type="email" id="inp-email" required placeholder="admin@perusahaan.com"
+                                autocomplete="email">
+                        </div>
+                        <button id="btn-request-otp" class="btn" type="submit">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                                <path
+                                    d="M12 0C5.373 0 0 5.373 0 12c0 2.124.554 4.118 1.528 5.843L.057 23.25a.5.5 0 00.611.642l5.57-1.458A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+                            </svg>
+                            Kirim OTP via WhatsApp
+                        </button>
+                    </form>
+                    <div class="resend-row" style="margin-top:1.25rem">
+                        Belum punya akun? <a href="/setup">Buat disini</a>
+                    </div>
+                </div>
+
+                <!-- Step 2: OTP verification -->
+                <div id="step-otp" style="display:none">
+                    <div class="otp-info">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.3 11a19.79 19.79 0 01-3-8.57A2 2 0 012.18 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.11a16 16 0 006 6l1.48-1.48a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.92v1z" />
+                        </svg>
+                        <span>OTP dikirim ke WhatsApp — <strong id="otp-sent-to" style="color:#e2e8f0"></strong></span>
+                    </div>
+                    <form onsubmit="verifyOtp(event)">
+                        <div class="field field-last">
+                            <label>Kode OTP (6 digit)</label>
+                            <input type="text" id="inp-otp" inputmode="numeric" maxlength="6" placeholder="123456"
+                                autocomplete="one-time-code">
+                        </div>
+                        <button id="btn-verify-otp" class="btn" type="submit">Masuk ke Dashboard</button>
+                    </form>
+                    <div class="resend-row">
+                        Belum terima OTP? <a id="resend-link" onclick="resendOtp()">Kirim ulang (60s)</a>
+                    </div>
+                    <button class="btn-ghost" onclick="backToEmail()">← Ganti email</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="footer">QRbot Scanner &copy; 2026</p>
+    </div>
+    <script>
+        let loginEmail = '';
+        let resendTimer = null;
+
+        function showError(msg) {
+            const el = document.getElementById('login-error');
+            el.textContent = msg;
+            el.style.display = 'flex';
+        }
+        function hideError() {
+            const el = document.getElementById('login-error');
+            if (el) el.style.display = 'none';
+        }
+
+        async function requestOtp(e) {
+            e.preventDefault();
+            hideError();
+            const email = document.getElementById('inp-email').value.trim();
+            if (!email) return;
+            const btn = document.getElementById('btn-request-otp');
+            const origHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.textContent = 'Mengirim OTP...';
+            try {
+                const res = await fetch('/auth/request-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'email=' + encodeURIComponent(email)
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    loginEmail = email;
+                    document.getElementById('step-email').style.display = 'none';
+                    document.getElementById('step-otp').style.display = '';
+                    document.getElementById('otp-sent-to').textContent = email;
+                    document.getElementById('inp-otp').focus();
+                    startResendTimer(60);
+                } else {
+                    showError(data.error || 'Gagal kirim OTP');
+                }
+            } catch (_) {
+                showError('Koneksi error, coba lagi');
+            }
+            btn.disabled = false;
+            btn.innerHTML = origHTML;
+        }
+
+        async function verifyOtp(e) {
+            e.preventDefault();
+            hideError();
+            const otp = document.getElementById('inp-otp').value.replace(/\D/g, '');
+            if (otp.length < 6) { showError('Masukkan 6 digit kode OTP'); return; }
+            const btn = document.getElementById('btn-verify-otp');
+            btn.disabled = true;
+            btn.textContent = 'Memverifikasi...';
+            try {
+                const res = await fetch('/auth/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'email=' + encodeURIComponent(loginEmail) + '&otp=' + encodeURIComponent(otp)
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    btn.textContent = 'Berhasil! Mengalihkan...';
+                    window.location = data.redirect || '/';
+                } else {
+                    showError(data.error || 'OTP salah');
+                    btn.disabled = false;
+                    btn.textContent = 'Masuk ke Dashboard';
+                }
+            } catch (_) {
+                showError('Koneksi error');
+                btn.disabled = false;
+                btn.textContent = 'Masuk ke Dashboard';
+            }
+        }
+
+        function backToEmail() {
+            document.getElementById('step-otp').style.display = 'none';
+            document.getElementById('step-email').style.display = '';
+            document.getElementById('inp-otp').value = '';
+            hideError();
+            if (resendTimer) clearInterval(resendTimer);
+        }
+
+        function startResendTimer(seconds) {
+            const link = document.getElementById('resend-link');
+            if (!link) return;
+            let rem = seconds;
+            link.style.pointerEvents = 'none';
+            link.style.color = '#334155';
+            link.textContent = 'Kirim ulang (' + rem + 's)';
+            if (resendTimer) clearInterval(resendTimer);
+            resendTimer = setInterval(() => {
+                rem--;
+                if (rem <= 0) {
+                    clearInterval(resendTimer);
+                    link.style.pointerEvents = '';
+                    link.style.color = '#38bdf8';
+                    link.textContent = 'Kirim ulang OTP';
+                } else {
+                    link.textContent = 'Kirim ulang (' + rem + 's)';
+                }
+            }, 1000);
+        }
+
+        async function resendOtp() {
+            hideError();
+            const link = document.getElementById('resend-link');
+            link.style.pointerEvents = 'none';
+            try {
+                const res = await fetch('/auth/request-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'email=' + encodeURIComponent(loginEmail)
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    startResendTimer(60);
+                } else {
+                    showError(data.error || 'Gagal kirim ulang OTP');
+                    link.style.pointerEvents = '';
+                    link.style.color = '#38bdf8';
+                }
+            } catch (_) {
+                showError('Koneksi error');
+                link.style.pointerEvents = '';
+                link.style.color = '#38bdf8';
+            }
+        }
+
+        // Auto-strip non-digits from OTP input
+        const otpInput = document.getElementById('inp-otp');
+        if (otpInput) {
+            otpInput.addEventListener('input', function () {
+                this.value = this.value.replace(/\D/g, '').slice(0, 6);
+            });
+        }
+    </script>
+</body>
+
+</html>

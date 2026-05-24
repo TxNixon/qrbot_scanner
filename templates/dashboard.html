@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRbot Scanner Dashboard</title>
+    <link rel="stylesheet" href="/static/tailwind.css">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzBmMTcyYSIvPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjEuNSIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjYiIHk9IjYiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHJ4PSIwLjUiIGZpbGw9IiMwZjE3MmEiLz4KICA8cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMiIgaGVpZ2h0PSIyIiBmaWxsPSIjMzhiZGY4Ii8+CiAgPHJlY3QgeD0iMTgiIHk9IjQiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjEuNSIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjIwIiB5PSI2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiByeD0iMC41IiBmaWxsPSIjMGYxNzJhIi8+CiAgPHJlY3QgeD0iMjIiIHk9IjgiIHdpZHRoPSIyIiBoZWlnaHQ9IjIiIGZpbGw9IiMzOGJkZjgiLz4KICA8cmVjdCB4PSI0IiB5PSIxOCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMS41IiBmaWxsPSIjMzhiZGY4Ii8+CiAgPHJlY3QgeD0iNiIgeT0iMjAiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHJ4PSIwLjUiIGZpbGw9IiMwZjE3MmEiLz4KICA8cmVjdCB4PSI4IiB5PSIyMiIgd2lkdGg9IjIiIGhlaWdodD0iMiIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjE4IiB5PSIxOCIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjIzIiB5PSIxOCIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjI3IiB5PSIxOCIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjE4IiB5PSIyMyIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjI3IiB5PSIyMyIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjIxIiB5PSIyNiIgd2lkdGg9IjMiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgogIDxyZWN0IHg9IjE4IiB5PSIyNyIgd2lkdGg9IjIiIGhlaWdodD0iMyIgZmlsbD0iIzM4YmRmOCIvPgo8L3N2Zz4=">
+</head>
+
+<body class="bg-slate-900 text-slate-200 min-h-screen font-sans">
+
+    <!-- Header -->
+    <div class="bg-slate-800 px-8 py-5 flex items-center justify-between border-b border-slate-700">
+        <h1 class="text-xl font-bold text-slate-50">QRbot <span class="text-sky-400">Scanner Dashboard</span></h1>
+        <div class="flex items-center gap-4 text-sm">
+            __ADMIN_LINK__
+            <span class="text-slate-300 font-medium">__COMPANY_NAME__</span>
+            <a href="/logout"
+                class="px-3 py-1.5 rounded-lg bg-slate-700 text-slate-400 hover:text-slate-200 hover:bg-slate-600 transition-colors text-xs font-semibold">Logout</a>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <div class="px-8 py-6">
+
+        <!-- Config Box -->
+        <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 mb-6">
+            <h3 class="text-xs font-semibold text-slate-400 mb-3 uppercase tracking-wider">Konfigurasi QRbot di HP mu
+            </h3>
+            <div class="flex gap-3 items-center flex-wrap">
+                <div class="flex-1 min-w-[200px]">
+                    <label class="text-xs text-slate-500 block mb-1">Endpoint (Web API) — ganti {nama} dengan
+                        namamu</label>
+                    <code
+                        class="block bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 font-mono text-sm text-sky-400 break-all"
+                        id="endpoint-url">__ENDPOINT_URL__</code>
+                </div>
+                <div class="flex-1 min-w-[200px]">
+                    <label class="text-xs text-slate-500 block mb-1">HTTP Body</label>
+                    <code
+                        class="block bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 font-mono text-sm text-sky-400 break-all">code={code}&format={format}</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 text-center">
+                <div class="text-4xl font-extrabold text-sky-400" id="total-count">0</div>
+                <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Total Scan</div>
+            </div>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 text-center">
+                <div class="text-4xl font-extrabold text-sky-400" id="user-count">0</div>
+                <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Jumlah User</div>
+            </div>
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 text-center">
+                <div class="text-4xl font-extrabold text-sky-400" id="last-scan">-</div>
+                <div class="text-xs text-slate-500 mt-1 uppercase tracking-wider">Scan Terakhir</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex gap-3 mb-5 items-center flex-wrap">
+            <select id="user-filter" onchange="onUserChange()"
+                class="bg-slate-800 border border-slate-700 rounded-lg text-slate-200 px-3 py-2 text-sm cursor-pointer focus:outline-none focus:border-sky-400 transition-colors">
+                <option value="">Semua User</option>
+            </select>
+            <button onclick="exportCSV()"
+                class="px-4 py-2 rounded-lg bg-slate-700 text-slate-300 text-sm font-semibold hover:opacity-80 transition-opacity cursor-pointer">
+                Export CSV
+            </button>
+            <button id="refresh-btn" onclick="manualRefresh()"
+                class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-sky-800 text-sky-100 text-sm font-semibold hover:opacity-80 transition-opacity cursor-pointer">
+                <svg id="refresh-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                Refresh
+            </button>
+            <button onclick="clearScans()"
+                class="px-4 py-2 rounded-lg bg-red-500 text-white text-sm font-semibold hover:opacity-80 transition-opacity cursor-pointer">
+                Hapus
+            </button>
+            <button id="copy-sel-btn" onclick="copySelected()"
+                class="hidden px-4 py-2 rounded-lg bg-violet-700 text-violet-100 text-sm font-semibold hover:opacity-80 transition-opacity cursor-pointer">
+                Copy Terpilih (<span id="sel-count">0</span>)
+            </button>
+            <span id="new-count"
+                class="hidden bg-red-500 text-white rounded-full px-2 py-0.5 text-xs font-bold ml-1"></span>
+        </div>
+
+        <!-- Table -->
+        <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
+            <table class="w-full border-collapse">
+                <thead class="bg-slate-900">
+                    <tr>
+                        <th class="px-4 py-3 text-left">
+                            <input type="checkbox" id="check-all" onclick="toggleAll(this)"
+                                class="w-4 h-4 accent-slate-500 cursor-pointer">
+                        </th>
+                        <th class="px-4 py-3 text-left text-xs text-slate-500 uppercase tracking-wider font-semibold">#
+                        </th>
+                        <th class="px-4 py-3 text-left text-xs text-slate-500 uppercase tracking-wider font-semibold">
+                            User</th>
+                        <th class="px-4 py-3 text-left text-xs text-slate-500 uppercase tracking-wider font-semibold">
+                            Barcode / QR Code</th>
+                        <th class="px-4 py-3 text-left text-xs text-slate-500 uppercase tracking-wider font-semibold">
+                            Format</th>
+                        <th class="px-4 py-3 text-left text-xs text-slate-500 uppercase tracking-wider font-semibold">
+                            Waktu</th>
+                    </tr>
+                </thead>
+                <tbody id="scan-table">
+                    <tr>
+                        <td colspan="6" class="text-center py-16 text-slate-600">
+                            <div class="text-5xl mb-3">📷</div>
+                            <p class="text-sm">Belum ada scan. Scan barcode dari iPhone kamu.</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+
+</body>
+
+</html>
